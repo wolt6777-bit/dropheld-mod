@@ -2,7 +2,7 @@
 	"schemaVersion": 1,
 	"id": "dropheld",
 	"version": "${version}",
-	"name": "Drop Held Item",
+	"name": "zaawo prank drop",
 	"description": "Klawisz X wyrzuca przedmiot trzymany w ręce.",
 	"authors": [
 		"Ty"
