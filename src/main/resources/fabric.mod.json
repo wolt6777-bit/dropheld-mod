@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"id": "dropheld",
+	"version": "${version}",
+	"name": "Drop Held Item",
+	"description": "Klawisz X wyrzuca przedmiot trzymany w ręce.",
+	"authors": [
+		"Ty"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/dropheld/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.example.dropheld.DropHeldClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
