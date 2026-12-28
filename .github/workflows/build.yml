@@ -6,6 +6,9 @@
 name: build
 on: [pull_request, push]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -28,3 +31,12 @@ jobs:
         with:
           name: Artifacts
           path: build/libs/
+
+      - name: Publish release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp "$(ls build/libs/*.jar | grep -v sources)" dropheld.jar
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Najnowsza wersja" --notes "Automatyczny build z main" --target "$GITHUB_SHA"
+          gh release upload latest dropheld.jar --clobber
